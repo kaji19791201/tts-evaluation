@@ -61,7 +61,7 @@ class APITTSBackend(TTSBackend):
             "temperature": kwargs.get("temperature", 0.9)
         }
         
-        response = requests.post(self.api_url, json=payload)
+        response = requests.post(self.api_url, json=payload, timeout=600) # 10 minute timeout
         
         if response.status_code != 200:
             raise Exception(f"API Error ({response.status_code}): {response.text}")
